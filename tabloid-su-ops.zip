@@ -1,0 +1,104 @@
+```
+/tabloid-su-ops
+├── .github
+│   └── workflows
+│       └── deploy.yml
+├── public
+│   ├── index.html
+│   └── manifest.json
+├── src
+│   ├── App.jsx
+│   ├── index.js
+│   └── index.css
+├── .gitignore
+├── package.json
+└── tailwind.config.js
+```
+
+**Содержимое файлов**:
+
+1. **package.json**:
+```json
+{
+  "name": "tabloid-su-ops",
+  "version": "0.1.0",
+  "private": true,
+  "homepage": "https://<ваш-username>.github.io/tabloid-su-ops",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.1",
+    "gh-pages": "^6.1.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build",
+    "eject": "react-scripts eject"
+  }
+}
+```
+
+2. **tailwind.config.js**:
+```js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+```
+
+3. **src/App.jsx**:
+(Код тот же, что в предыдущем ответе, повторять не буду для краткости.)
+
+4. **src/index.js**:
+```js
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+```
+
+5. **src/index.css**:
+```css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
+6. **public/index.html**:
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <title>Tabloid.su Dashboard</title>
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>
+```
+
+7. **public/manifest.json**:
+```json
+{
+  "short_name": "Tabloid Ops",
+  "name": "Tabloid.su Operations Dashboard",
+  "start_url
